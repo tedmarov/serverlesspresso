@@ -1,0 +1,82 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Isolated create-order prototype.
+
+Resources:
+  OrdersBus:
+    Type: AWS::Events::EventBus
+    Properties:
+      Name: !Sub '${AWS::StackName}-orders'
+
+  OrdersTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: orderId
+          AttributeType: S
+      KeySchema:
+        - AttributeName: orderId
+          KeyType: HASH
+
+  OrdersApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      Auth:
+        EnableIamAuthorizer: true
+        DefaultAuthorizer: AWS_IAM
+
+  OrdersFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Runtime: nodejs22.x
+      CodeUri: api/
+      Handler: index.handler
+      Timeout: 10
+      Environment:
+        Variables:
+          EVENT_BUS_NAME: !Ref OrdersBus
+          ORDERS_TABLE: !Ref OrdersTable
+      Policies:
+        - EventBridgePutEventsPolicy:
+            EventBusName: !Ref OrdersBus
+        - DynamoDBReadPolicy:
+            TableName: !Ref OrdersTable
+      Events:
+        CreateOrder:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref OrdersApi
+            Path: /orders
+            Method: POST
+        GetOrder:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref OrdersApi
+            Path: /orders/{orderId}
+            Method: GET
+
+  CreateOrderWorkflow:
+    Type: AWS::Serverless::StateMachine
+    Properties:
+      DefinitionUri: workflow.asl.json
+      DefinitionSubstitutions:
+        OrdersTable: !Ref OrdersTable
+      Policies:
+        - DynamoDBWritePolicy:
+            TableName: !Ref OrdersTable
+      Events:
+        OrderRequested:
+          Type: EventBridgeRule
+          Properties:
+            EventBusName: !Ref OrdersBus
+            Pattern:
+              source:
+                - serverlesspresso.orders
+              detail-type:
+                - OrderRequested
+
+Outputs:
+  ApiEndpoint:
+    Description: IAM-authorized HTTP API endpoint.
+    Value: !Sub 'https://${OrdersApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}'

@@ -41,6 +41,30 @@ Run local tests with:
 node --test local-demo/server.test.js backends/3-order-processing/test/order-number.test.js
 ```
 
+## AWS order slice
+
+`aws-order-slice/` is a separate, unvalidated prototype: an IAM-authorized
+HTTP API accepts an order, publishes an EventBridge event, and starts a
+Step Functions workflow that writes the order to DynamoDB. A successful
+request returns `202` with an order ID; reading it can return `404` until the
+workflow writes it. The slice supports order creation only.
+
+Send IAM-signed `POST /orders` requests with `{"drink":"Latte"}` and read
+orders with `GET /orders/{orderId}`. A `404` can also mean delivery or
+processing failed; this prototype has no failure notification or dead-letter
+queue. The local demo is not connected to this slice.
+
+With Node.js 22 or later, install its dependencies and run its local tests:
+
+```sh
+npm ci --prefix aws-order-slice/api --ignore-scripts --no-audit
+node --test aws-order-slice/test/order.test.js
+```
+
+These tests mock AWS calls; the template and workflow have not been validated
+or deployed. Deployment requires AWS credentials and can incur charges.
+Deleting a deployed stack would delete its order table and data.
+
 ## Validation and next steps
 
 The imported JavaScript and JSON files passed syntax checks. The application

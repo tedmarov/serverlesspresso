@@ -1,0 +1,12 @@
+{
+  "name": "serverlesspresso-order-slice",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "3.1190.0",
+    "@aws-sdk/client-eventbridge": "3.1190.0"
+  }
+}
