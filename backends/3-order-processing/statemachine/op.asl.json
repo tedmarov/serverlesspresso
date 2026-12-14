@@ -115,7 +115,7 @@
       "Type": "Task",
       "Resource": "arn:aws:states:::dynamodb:updateItem",
       "Parameters": {
-        "TableName": "serverlesspresso-counting-table",
+        "TableName": "${CountingTableName}",
         "Key": {
           "PK": {
             "S.$": "States.Format('orderID-{}', $.detail.bucket.eventId)"
