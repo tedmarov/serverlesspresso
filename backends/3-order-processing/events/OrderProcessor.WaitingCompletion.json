@@ -1,0 +1,20 @@
+{
+    "version": "0",
+    "id": "3d019763-792a-d0c3-1921-fc88113975c0",
+    "detail-type": "OrderProcessor.WaitingCompletion",
+    "source": "awsserverlessda.serverlesspresso",
+    "account": "000000000000",
+    "time": "2021-09-07T14:56:25Z",
+    "region": "us-west-2",
+    "resources": [
+        "arn:aws:states:us-west-2:000000000000:stateMachine:SEOrderProcessorStateMachine-OPfyL6wDmlr0",
+        "arn:aws:states:us-west-2:000000000000:execution:SEOrderProcessorStateMachine-OPfyL6wDmlr0:f5ce903b-4f0a-8e9d-eb0e-97801dce063e_8effb6b4-0f49-20c2-0d65-5c2f664bc9f7"
+    ],
+    "detail": {
+        "Message": "SFN Order waiting for barista to complete!",
+        "orderNumber": 11,
+        "orderId": "xV7c9XKgEUWvizIeX5k4t",
+        "TaskToken": "EXAMPLE_TASK_TOKEN_002",
+        "userId": "benjasl"
+    }
+}

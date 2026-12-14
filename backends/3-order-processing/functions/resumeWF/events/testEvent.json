@@ -1,0 +1,15 @@
+{
+    "version": "0",
+    "id": "d8a4a5f1-12dd-6ebc-a03f-1ee5cbf6cf81",
+    "detail-type": "OrderManager.OrderStarted",
+    "source": "awsserverlessda.serverlesspresso",
+    "account": "000000000000",
+    "time": "2021-08-18T15:53:05Z",
+    "region": "us-west-2",
+    "resources": [],
+    "detail": {
+        "orderId": "Au8RnSmUByrdFbfC_EbEo",
+        "userId": "benjasl",
+        "TaskToken": "EXAMPLE_TASK_TOKEN_003"
+    }
+}

@@ -66,7 +66,7 @@ Resources:
   OrderJourneyService:
     Type: AWS::Serverless::StateMachine # More info about State Machine Resource: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-resource-statemachine.html
     Properties:
-      DefinitionUri: ../backends/8-order-journey/statemachine/StepFunction.asl.json
+      DefinitionUri: ../backends/7-order-journey/statemachine/StepFunction.asl.json
       DefinitionSubstitutions:
         GenerateHtmlArn: !GetAtt GenerateHtml.Arn
         DDBPutItem: !Sub arn:${AWS::Partition}:states:::dynamodb:putItem
@@ -128,7 +128,7 @@ Resources:
       Timeout: 3
       Runtime: nodejs14.x
       MemorySize: 128
-      CodeUri: ../backends/8-order-journey/functions/GenerateHtml/
+      CodeUri: ../backends/7-order-journey/functions/GenerateHtml/
       Handler: app.lambdaHandler
       Environment:
         Variables:
@@ -212,7 +212,7 @@ Resources:
     Type: AWS::Serverless::Function
     Description: Serverlesspresso Publisher. Invoked by EventBridge rule
     Properties:
-      CodeUri: ../backends/6-publisher-service/code/
+      CodeUri: ../backends/5-publisher-service/code/
       Handler: publishToIOT.handler
       Runtime: nodejs14.x
       Timeout: 3
@@ -245,7 +245,7 @@ Resources:
     Type: AWS::Serverless::Function
     Description: Serverlesspresso Publisher. Invoked by EventBridge rule
     Properties:
-      CodeUri: ../backends/6-publisher-service/code/
+      CodeUri: ../backends/5-publisher-service/code/
       Handler: publishToIOTuserTopic.handler
       Runtime: nodejs14.x
       Timeout: 3
@@ -284,7 +284,7 @@ Resources:
     Type: AWS::Serverless::Function
     Description: Serverlesspresso Publisher. Invoked by EventBridge rule
     Properties:
-      CodeUri: ../backends/6-publisher-service/code/
+      CodeUri: ../backends/5-publisher-service/code/
       Handler: publishToIOTconfig.handler
       Runtime: nodejs14.x
       Timeout: 3
@@ -413,7 +413,7 @@ Resources:
   GetQRcodeFunction:
     Type: AWS::Serverless::Function
     Properties:
-      CodeUri: ../backends/9-validator/code
+      CodeUri: ../backends/8-validator/code
       Handler: getCode.handler
       Runtime: nodejs14.x
       Timeout: 15
@@ -447,7 +447,7 @@ Resources:
   VerifyQRcodeFunction:
     Type: AWS::Serverless::Function
     Properties:
-      CodeUri: ../backends/9-validator/code
+      CodeUri: ../backends/8-validator/code
       Handler: verifyCode.handler
       Runtime: nodejs14.x
       Timeout: 10
@@ -550,7 +550,7 @@ Resources:
   SanitizeOrderLambda:
     Type: AWS::Serverless::Function
     Properties:
-      CodeUri: ../backends/5-order-manager/functions/sanitize
+      CodeUri: ../backends/4-order-manager/functions/sanitize
       Handler: app.handler
       Runtime: nodejs14.x
       Timeout: 20
@@ -560,7 +560,7 @@ Resources:
   WorkFlowStarted:
     Type: AWS::Serverless::Function
     Properties:
-      CodeUri: ../backends/5-order-manager/functions/workflowStarted
+      CodeUri: ../backends/4-order-manager/functions/workflowStarted
       Handler: app.handler
       Runtime: nodejs14.x
       Timeout: 15
@@ -587,7 +587,7 @@ Resources:
   OrderTimedOut:
     Type: AWS::Serverless::Function
     Properties:
-      CodeUri: ../backends/5-order-manager/functions/OrderTimedOut
+      CodeUri: ../backends/4-order-manager/functions/OrderTimedOut
       Handler: app.handler
       Runtime: nodejs14.x
       Timeout: 15
@@ -616,7 +616,7 @@ Resources:
   WaitingCompletion:
     Type: AWS::Serverless::Function
     Properties:
-      CodeUri: ../backends/5-order-manager/functions/waitingCompletion
+      CodeUri: ../backends/4-order-manager/functions/waitingCompletion
       Handler: app.handler
       Runtime: nodejs14.x
       Timeout: 15
@@ -717,7 +717,7 @@ Resources:
         'Fn::Transform':
           Name: 'AWS::Include'
           Parameters:
-            Location: '../backends/5-order-manager/RestAPIs/api.yaml'
+            Location: '../backends/4-order-manager/RestAPIs/api.yaml'
 
 
 #   Order Manager API Role                                                #
@@ -758,7 +758,7 @@ Resources:
   OrderManagerStateMachine:
     Type: AWS::Serverless::StateMachine # More info about State Machine Resource: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-resource-statemachine.html
     Properties:
-      DefinitionUri: ../backends/5-order-manager/statemachine/om.asl.json
+      DefinitionUri: ../backends/4-order-manager/statemachine/om.asl.json
       DefinitionSubstitutions:
         OMTable: !Ref OrderTable
         ConfigTable: !Ref ConfigTable
@@ -790,9 +790,10 @@ Resources:
   OrderProcessorStateMachine:
     Type: AWS::Serverless::StateMachine # More info about State Machine Resource: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-resource-statemachine.html
     Properties:
-      DefinitionUri: ../backends/4-order-processing/statemachine/op.asl.json
+      DefinitionUri: ../backends/3-order-processing/statemachine/op.asl.json
       Role: !GetAtt OrderProcessorRole.Arn
       DefinitionSubstitutions:
+        CountingTableName: !Ref CountingTable
         #OrderProcessorWorkflowARN: !GetAtt OrderProcessorStateMachine.ARN
         OrderProcessorWorkflowARN: REPLACE_THIS_WITH_ORDERPROCESSOR_ARN
       Events:
