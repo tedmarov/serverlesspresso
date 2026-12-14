@@ -61,8 +61,9 @@ npm ci --prefix aws-order-slice/api --ignore-scripts --no-audit
 node --test aws-order-slice/test/order.test.js
 ```
 
-These tests mock AWS calls; the template and workflow have not been validated
-or deployed. Deployment requires AWS credentials and can incur charges.
+These tests mock AWS calls. SAM template linting and a local build passed, but
+the slice has not been deployed or tested in AWS. Deployment requires AWS
+credentials and can incur charges.
 Deleting a deployed stack would delete its order table and data.
 
 ## Validation and next steps
