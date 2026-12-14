@@ -145,5 +145,6 @@ packaged.yaml
 testData/
 layer
 package-lock.json
+!aws-order-slice/api/package-lock.json
 samconfig.toml
 amplify/

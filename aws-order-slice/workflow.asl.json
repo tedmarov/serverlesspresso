@@ -1,0 +1,28 @@
+{
+  "Comment": "Persist an accepted order.",
+  "StartAt": "Create order",
+  "States": {
+    "Create order": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::dynamodb:putItem",
+      "Parameters": {
+        "TableName": "${OrdersTable}",
+        "Item": {
+          "orderId": { "S.$": "$.detail.orderId" },
+          "drink": { "S.$": "$.detail.drink" },
+          "status": { "S": "CREATED" },
+          "createdAt": { "S.$": "$.detail.createdAt" }
+        }
+      },
+      "Retry": [
+        {
+          "ErrorEquals": ["States.TaskFailed"],
+          "IntervalSeconds": 1,
+          "MaxAttempts": 3,
+          "BackoffRate": 2
+        }
+      ],
+      "End": true
+    }
+  }
+}
